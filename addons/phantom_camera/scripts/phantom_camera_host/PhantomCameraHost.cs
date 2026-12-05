@@ -64,6 +64,9 @@ public class PhantomCameraHost()
 
     public void Process() => Node.Call(MethodName.Process);
 
+    /// <summary>Shows the active camera's view at once, finishing any tween in progress.</summary>
+    public void Cut() => Node.Call(MethodName.Cut);
+
     public PhantomCamera? GetActivePhantomCamera()
     {
         var result = Node.Call(MethodName.GetActivePhantomCamera);
@@ -98,6 +101,7 @@ public class PhantomCameraHost()
         public static readonly StringName SetHostLayersValue = new("set_host_layers_value");
 
         public static readonly StringName Process = new("process");
+        public static readonly StringName Cut = new("cut");
     }
 
     public static class SignalName
