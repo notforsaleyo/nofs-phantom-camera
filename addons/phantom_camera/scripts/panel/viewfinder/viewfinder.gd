@@ -93,6 +93,12 @@ var pcam_host: PhantomCameraHost
 
 #region Private Functions
 
+func _enter_tree() -> void:
+	# Not in _ready(): moving the dock re-enters the tree without calling it again.
+	if EngineDebugger.is_active():
+		EngineDebugger.register_message_capture(_constants.DEBUG_PCAM, _send_dead_zone_changed_debug_signal)
+
+
 func _ready() -> void:
 	_assign_manager()
 
@@ -108,15 +114,15 @@ func _ready() -> void:
 	pcam_host_list.visible = false
 	_visibility_check()
 
-	if EngineDebugger.is_active():
-		EngineDebugger.register_message_capture(_constants.DEBUG_PCAM, _send_dead_zone_changed_debug_signal)
-
 
 func _pcam_host_switch(new_pcam_host: PhantomCameraHost) -> void:
 	_set_viewfinder_camera(new_pcam_host, true)
 
 
 func _exit_tree() -> void:
+	if EngineDebugger.has_capture(_constants.DEBUG_PCAM):
+		EngineDebugger.unregister_message_capture(_constants.DEBUG_PCAM)
+
 	if aspect_ratio_container.resized.is_connected(_resized):
 		aspect_ratio_container.resized.disconnect(_resized)
 
